@@ -8,7 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test-unit": "vitest run --reporter verbose",
+    "test-unit-dev": "vitest --reporter verbose",
+    "test-integration": "vitest run --config ./vitest.integration.js --reporter verbose",
+    "test-integration-dev": "vitest --config ./vitest.integration.ts --reporter verbose"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

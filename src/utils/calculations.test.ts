@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { calculateTotalIncome } from './calculations'
+import { calculateTotalBalance, calculateTotalIncome } from './calculations'
 import { Transaction } from '../types'
 
 describe('calculateTotalIncome:', () => {
@@ -35,3 +35,30 @@ describe('calculateTotalIncome:', () => {
     })
 })
 
+
+describe('calculateTotalBalance:', () => {
+
+    test('retorna 100 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno',() => {
+        const transactions: Transaction[] = [    
+            {
+                id: '',
+                type: 'income',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            },
+            {
+                id: '',
+                type: 'income',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            }
+        ]
+        expect( calculateTotalBalance(transactions) ).toEqual(100)
+    })
+})

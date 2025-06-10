@@ -10,5 +10,28 @@ describe('calculateTotalIncome:', () => {
         expect( calculateTotalIncome(emptyTransactionsList) ).toEqual(0)
     })
 
+    test('retorna 0 cuando recibe una lista de transacciones que sólo contiene 2 gastos', () => {
+        const transactions: Transaction[] = [    
+            {
+                id: '',
+                type: 'expense',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            },
+            {
+                id: '',
+                type: 'expense',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            }
+        ]
+        expect( calculateTotalIncome(transactions) ).toEqual(0)
+    })
 })
 

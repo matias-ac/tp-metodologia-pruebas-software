@@ -61,4 +61,37 @@ describe('calculateTotalBalance:', () => {
         ]
         expect( calculateTotalBalance(transactions) ).toEqual(100)
     })
+
+    test('retorna 83 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno y 1 gasto de 17', () => {
+        const transactions: Transaction[] = [    
+            {
+                id: '',
+                type: 'income',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            },
+            {
+                id: '',
+                type: 'income',
+                amount: 50,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            },
+    {
+                id: '',
+                type: 'expense',
+                amount: 17,
+                category: '',
+                description: '',
+                date: '',
+                createdAt: ''
+            }
+        ]
+        expect( calculateTotalBalance(transactions) ).toEqual(83)
+    })
 })

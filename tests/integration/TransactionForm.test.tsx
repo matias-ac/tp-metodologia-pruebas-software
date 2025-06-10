@@ -14,24 +14,23 @@ test('TransactionForm puede agregar una transacción a TransactionList', async (
    	const transactionsViewButton = screen.getByText('Transacciones') 
     transactionsViewButton.click()
     
-    const newTransactionButton = await screen.findByTestId('newTransaction')
+    const newTransactionButton = await screen.findByText('Nueva Transacción')
     newTransactionButton.click()
     
-    const gastoButton = await screen.findByTestId('gasto')
+    const gastoButton = await screen.findByText('Gasto')
     gastoButton.click()
 
     const montoInput = await screen.findByTestId('monto')
 	await user.type(montoInput, '1000')
 
-	const categorias = await screen.findByTestId('categorias')
+	const categorias = await screen.findByTestId('categoria')
 	await user.selectOptions(categorias, 'Transporte')
 
     const descripcion = await screen.findByTestId('descripcion')
-    await user.type(descripcion, 'test description')
+    await user.type(descripcion, 'nuevo gasto')
 
-    const agregar = await screen.findByTestId('agregarTransaccion')
+    const agregar = await screen.findByText('Agregar Transacción')
     await user.click(agregar)
-
 
 	await screen.findByTestId('transaccion')
 })

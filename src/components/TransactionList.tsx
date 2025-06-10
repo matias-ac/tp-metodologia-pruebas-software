@@ -110,6 +110,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             
             return (
               <div
+              	data-testid="transaccion"
                 key={transaction.id}
                 className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition-shadow duration-200"
               >

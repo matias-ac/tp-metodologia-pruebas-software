@@ -1,9 +1,9 @@
 import { expect, test, vi } from 'vitest'
 
-import { saveTransactions } from './storage.ts'
+import { saveTransactions, loadTransactions } from './storage.ts'
 import { Transaction } from '../types/'
 
-test('llama a la función setItem de localStorage con la storage key y la lista de transacciones en formato string', () => {
+test('saveTransactions llama a la función setItem de localStorage con la storage key y la lista de transacciones en formato string', () => {
     const localStorageMock = {
         // clear: vi.fn(),
         // key: vi.fn(),
@@ -21,4 +21,68 @@ test('llama a la función setItem de localStorage con la storage key y la lista 
 
     expect(localStorageMock.setItem)
         .toHaveBeenCalledWith(storageKey, transactionsAsString)
+})
+
+test('loadTransactions calls getItem once with storageKey', () => {
+    const storageKey = 'expense-tracker-transactions'
+    const localStorageMock = {
+        clear: vi.fn(),
+        key: vi.fn(),
+        getItem: vi.fn(),
+        setItem: vi.fn(),
+        removeItem: vi.fn()
+    }
+    vi.stubGlobal('localStorage', localStorageMock)
+
+    loadTransactions()
+
+    expect(localStorageMock.getItem)
+        .toHaveBeenCalledExactlyOnceWith(storageKey)
+})
+    
+test('loadTransactions returns an empty array when getItem returns null', () => {
+    const localStorageMock = {
+        clear: vi.fn(),
+        key: vi.fn(),
+        getItem: vi.fn().mockReturnValue(null),
+        setItem: vi.fn(),
+        removeItem: vi.fn()
+    }
+    vi.stubGlobal('localStorage', localStorageMock)
+
+    expect(loadTransactions()).toEqual([])
+})
+
+test('loadTransactions returns an array containing 2 transactions when getItem returns an array containing 2 transactions', () => {
+    const transactions: Transaction[] = [    
+        {
+            id: '',
+            type: 'income',
+            amount: 50,
+            category: '',
+            description: '',
+            date: '',
+            createdAt: ''
+        },
+        {
+            id: '',
+            type: 'income',
+            amount: 50,
+            category: '',
+            description: '',
+            date: '',
+            createdAt: ''
+        }
+    ]
+
+    const localStorageMock = {
+        clear: vi.fn(),
+        key: vi.fn(),
+        getItem: vi.fn().mockReturnValue(JSON.stringify(transactions)),
+        setItem: vi.fn(),
+        removeItem: vi.fn()
+    }
+    vi.stubGlobal('localStorage', localStorageMock)
+
+    expect(loadTransactions()).toEqual(transactions)
 })

@@ -61,25 +61,12 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Módulo**: `src/utils/storage.ts` 
 - **Método/función bajo prueba**: `saveTransactions`
 - **Tipo de prueba**: unitaria
-- **Descripción**: verificar que llama al método setItem de localStorage 
-- **Precondiciones**: mockear el objeto global localStorage con sus respectivos métodos siendo mocks
-- **Datos de entrada**: un array vacío
+- **Descripción**: verificar que llama al método setItem de localStorage con los parámetros correctos 
+- **Precondiciones**: mockear el objeto global localStorage y su método setItem
+- **Datos de entrada**: un array vacío de tipo Transaction[]
 - **Pasos a ejecutar**: 
-	- mockear la variable global `localStorage` y sus métodos (clear, key, getItem, setItem, removeItem)
-    - llamar a saveTransactions con un array vacío
-- **Resultado esperado**: la función localStorage.setItem(//Parametros...) se llamó 1 vez
+	- mockear la variable global `localStorage` y su método `setItem`
+    - llamar a saveTransactions con un array vacío de tipo Transaction[]
+- **Resultado esperado**: la función localStorage.setItem(//Parametros...) se llamó con storage key y el array en formato string
 
 ---
-## Test Case 05 
-
-- **ID**: TC-05
-- **Módulo**: `src/utils/storage.ts` 
-- **Método/función bajo prueba**: `saveTransactions`
-- **Tipo de prueba**: 
-- **Descripción**: 
-- **Precondiciones**: 
-- **Datos de entrada**:
-- **Pasos a ejecutar**:
-- **Resultado esperado**:
----
-

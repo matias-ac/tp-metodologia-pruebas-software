@@ -34,3 +34,5 @@ test('TransactionForm puede agregar una transacción a TransactionList', async (
 
 	await screen.findByTestId('transaccion')
 })
+
+test.todo('puede guardar una transacción en el localStorage')

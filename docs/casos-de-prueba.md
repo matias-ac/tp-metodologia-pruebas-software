@@ -6,8 +6,8 @@ Este documento incluye casos de prueba unitarios y de integración.
 ## ejemplo: test case NN 
 
 - **ID**:
-- **Módulo**: 
-- **Método/función bajo prueba**:
+- **Módulo**: `<path/del/modulo>` 
+- **Método/función bajo prueba**: `<nombre-funcion-bajo-prueba>`
 - **Tipo de prueba**: 
 - **Descripción**: 
 - **Precondiciones**: 
@@ -16,7 +16,7 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Resultado esperado**: 
 
 ---
-# Test Case 01
+## Test Case 01
 
 - **ID**: TC-01
 - **Módulo**: `src/utils/calculations.ts`
@@ -29,7 +29,7 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Resultado esperado**: el resultado debe ser 0
 
 ---
-# Test Case 02
+## Test Case 02
 
 - **ID**: TC-02
 - **Módulo**: `src/utils/calculations.ts`
@@ -42,7 +42,7 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Resultado esperado**: el resultado debe ser 0
 
 ---
-# Test Case 03
+## Test Case 03
 
 - **ID**: TC-03
 - **Módulo**: `src/utils/calculations.ts`
@@ -55,3 +55,31 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Resultado esperado**: el resultado debe ser 0
 
 ---
+## Test Case 04
+
+- **ID**: TC-04
+- **Módulo**: `src/utils/storage.ts` 
+- **Método/función bajo prueba**: `saveTransactions`
+- **Tipo de prueba**: unitaria
+- **Descripción**: verificar que llama al método setItem de localStorage 
+- **Precondiciones**: mockear el objeto global localStorage con sus respectivos métodos siendo mocks
+- **Datos de entrada**: un array vacío
+- **Pasos a ejecutar**: 
+	- mockear la variable global `localStorage` y sus métodos (clear, key, getItem, setItem, removeItem)
+    - llamar a saveTransactions con un array vacío
+- **Resultado esperado**: la función localStorage.setItem(//Parametros...) se llamó 1 vez
+
+---
+## Test Case 05 
+
+- **ID**: TC-05
+- **Módulo**: `src/utils/storage.ts` 
+- **Método/función bajo prueba**: `saveTransactions`
+- **Tipo de prueba**: 
+- **Descripción**: 
+- **Precondiciones**: 
+- **Datos de entrada**:
+- **Pasos a ejecutar**:
+- **Resultado esperado**:
+---
+

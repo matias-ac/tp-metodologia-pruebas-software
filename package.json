@@ -1,7 +1,8 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "Gestor de gastos e ingresos",
   "private": true,
-  "version": "0.0.0",
+  "description": "Proyecto para el TP de Metodologías de Pruebas de Software",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +12,8 @@
     "test-unit": "vitest run --reporter verbose",
     "test-unit-dev": "vitest --reporter verbose",
     "test-integration": "vitest run --config ./vitest.integration.js --reporter verbose",
-    "test-integration-dev": "vitest --config ./vitest.integration.ts --reporter verbose"
+    "test-integration-dev": "vitest --config ./vitest.integration.ts --reporter verbose",
+    "test-all": "npm run test-unit && npm run test-integration"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

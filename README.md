@@ -1,7 +1,9 @@
 # Trabajo Práctico: Metodologías de Pruebas de Software
 
-- Consigna del TP: `docs/consigna-tp.md`
-- Casos de prueba: `docs/casos-de-prueba.md`
+> Consigna del TP: `/docs/consigna-tp.md`  
+
+> Casos de prueba: `/docs/casos-de-prueba.md`  
+
 
 ## Gestor de Gastos e Ingresos
 
@@ -53,3 +55,4 @@ npm install
 - `npm run test-unit-dev`: Ejecuta las pruebas unitarias en modo watch
 - `npm run test-integration`: Ejecuta las pruebas de integración
 - `npm run test-integration-dev`: Ejecuta las pruebas de integración en moto watch
+- `npm run test-all`: Ejecuta las pruebas unitarias + integración

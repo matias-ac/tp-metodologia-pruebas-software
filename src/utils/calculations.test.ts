@@ -3,15 +3,15 @@ import { describe, expect, test } from 'vitest'
 import { calculateTotalBalance, calculateTotalIncome } from './calculations'
 import { Transaction } from '../types'
 
-describe('calculateTotalIncome:', () => {
+describe('La función calculateTotalIncome:', () => {
 
     test('retorna 0 cuando recibe una lista de transacciones vacía', () => {
         const emptyTransactionsList: Transaction[] = []
-        expect( calculateTotalIncome(emptyTransactionsList) ).toEqual(0)
+        expect(calculateTotalIncome(emptyTransactionsList)).toEqual(0)
     })
 
     test('retorna 0 cuando recibe una lista de transacciones que sólo contiene 2 gastos', () => {
-        const transactions: Transaction[] = [    
+        const transactions: Transaction[] = [
             {
                 id: '',
                 type: 'expense',
@@ -31,15 +31,15 @@ describe('calculateTotalIncome:', () => {
                 createdAt: ''
             }
         ]
-        expect( calculateTotalIncome(transactions) ).toEqual(0)
+        expect(calculateTotalIncome(transactions)).toEqual(0)
     })
 })
 
 
-describe('calculateTotalBalance:', () => {
+describe('La función calculateTotalBalance:', () => {
 
-    test('retorna 100 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno',() => {
-        const transactions: Transaction[] = [    
+    test('retorna 100 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno', () => {
+        const transactions: Transaction[] = [
             {
                 id: '',
                 type: 'income',
@@ -59,11 +59,11 @@ describe('calculateTotalBalance:', () => {
                 createdAt: ''
             }
         ]
-        expect( calculateTotalBalance(transactions) ).toEqual(100)
+        expect(calculateTotalBalance(transactions)).toEqual(100)
     })
 
     test('retorna 83 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno y 1 gasto de 17', () => {
-        const transactions: Transaction[] = [    
+        const transactions: Transaction[] = [
             {
                 id: '',
                 type: 'income',
@@ -82,7 +82,7 @@ describe('calculateTotalBalance:', () => {
                 date: '',
                 createdAt: ''
             },
-    {
+            {
                 id: '',
                 type: 'expense',
                 amount: 17,
@@ -92,6 +92,6 @@ describe('calculateTotalBalance:', () => {
                 createdAt: ''
             }
         ]
-        expect( calculateTotalBalance(transactions) ).toEqual(83)
+        expect(calculateTotalBalance(transactions)).toEqual(83)
     })
 })

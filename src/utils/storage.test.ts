@@ -35,7 +35,7 @@ describe('La función saveTransactions:', () => {
 
 describe('La función loadTransactions:', () => {
 
-    test('llama al método localStorage.getItem una vez con la storageKey', () => {
+    test('llama al método getItem de localStorage una vez con la storageKey', () => {
         const storageKey = 'expense-tracker-transactions'
         const localStorageMock = {
             clear: vi.fn(),
@@ -52,7 +52,7 @@ describe('La función loadTransactions:', () => {
             .toHaveBeenCalledExactlyOnceWith(storageKey)
     })
 
-    test('retorna un array vacío cuando el método localStorage.getItem retorna null', () => {
+    test('retorna un array vacío cuando el método getItem de localStorage retorna null', () => {
         const localStorageMock = {
             clear: vi.fn(),
             key: vi.fn(),
@@ -65,7 +65,7 @@ describe('La función loadTransactions:', () => {
         expect(loadTransactions()).toEqual([])
     })
 
-    test('retorna un array con 2 transacciones cuando el método localStorage.getItem retorna un array con 2 transacciones', () => {
+    test('retorna un array con 2 transacciones cuando el método getItem de localStorage retorna un array con 2 transacciones', () => {
         const transactions: Transaction[] = [
             {
                 id: '',

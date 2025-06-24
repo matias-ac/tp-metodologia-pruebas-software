@@ -38,11 +38,7 @@ describe('La función loadTransactions:', () => {
     test('llama al método getItem de localStorage una vez con la storageKey', () => {
         const storageKey = 'expense-tracker-transactions'
         const localStorageMock = {
-            clear: vi.fn(),
-            key: vi.fn(),
             getItem: vi.fn(),
-            setItem: vi.fn(),
-            removeItem: vi.fn()
         }
         vi.stubGlobal('localStorage', localStorageMock)
 

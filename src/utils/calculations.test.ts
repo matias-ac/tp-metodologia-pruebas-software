@@ -38,35 +38,6 @@ describe('La función calculateTotalIncome:', () => {
 
 describe('La función calculateTotalBalance:', () => {
 
-    test.each(
-        {
-            total: 100,
-            transactions: [
-                {
-                    id: '',
-                    type: 'income',
-                    amount: 50,
-                    category: '',
-                    description: '',
-                    date: '',
-                    createdAt: ''
-                },
-                {
-                    id: '',
-                    type: 'income',
-                    amount: 50,
-                    category: '',
-                    description: '',
-                    date: '',
-                    createdAt: ''
-                }
-            ]
-        }
-
-    )('', () => {
-
-    })
-
     test('retorna 100 cuando recibe una lista de transacciones que sólo contiene 2 ingresos de 50 cada uno', () => {
         const transactions: Transaction[] = [
             {

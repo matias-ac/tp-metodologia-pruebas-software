@@ -54,12 +54,12 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalBalance`
 - **Tipo de prueba**: unitaria
-- **Descripción**: verificar que retorna 100 cuando recibe una lista de transacciones que sólo tiene 2 gastos
-- **Precondiciones**: declarar un array de tipo Transaction que contenga 2 elementos de tipo "expense"
-- **Datos de entrada**: array de tipo Transaction con 2 elementos de tipo "expense"
+- **Descripción**: verificar que retorna 100 cuando recibe una lista de transacciones que sólo tiene 2 ingresos de 50 cada uno
+- **Precondiciones**: declarar un array de tipo Transaction que contenga 2 elementos de tipo "income" y monto 50 cada uno
+- **Datos de entrada**: array de tipo Transaction con 2 elementos de tipo "income" de 50 cada uno
 - **Pasos a ejecutar**:
-  - llamar a la función calculateTotalIncome pasándole el array de tipo Transaction con 2 elementos de tipo "expense"
-- **Resultado esperado**: el resultado debe ser 0
+  - llamar a la función calculateTotalBalance pasándole el array de tipo Transaction con 2 elementos de tipo "income" de 50 cada uno
+- **Resultado esperado**: el resultado debe ser 100
 
 ---
 
@@ -69,12 +69,12 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalBalance`
 - **Tipo de prueba**: unitaria
-- **Descripción**: verificar que retorna 100 cuando recibe una lista de transacciones que sólo tiene 2 gastos
-- **Precondiciones**: declarar un array de tipo Transaction que contenga 2 elementos de tipo "expense"
-- **Datos de entrada**: array de tipo Transaction con 2 elementos de tipo "expense"
+- **Descripción**: verificar que retorna 83 cuando recibe una lista de transacciones que sólo tiene 2 ingresos de 50 cada uno y 1 gasto de 17
+- **Precondiciones**: declarar un array de tipo Transaction que contenga 3 elementos: 2 de tipo "income" de 50 cada uno y 1 de tipo "expense" de 17
+- **Datos de entrada**: array de tipo Transaction con 2 elementos de tipo "income" y 1 elemento de tipo "expense"
 - **Pasos a ejecutar**:
-  - llamar a la función calculateTotalIncome pasándole el array de tipo Transaction con 2 elementos de tipo "expense"
-- **Resultado esperado**: el resultado debe ser 0
+  - llamar a la función calculateTotalIncome pasándole el array de tipo Transaction con 2 elementos de tipo "income" de 50 cada uno y 1 elemento de tipo "expense" de 17
+- **Resultado esperado**: el resultado debe ser 83
 
 ---
 
@@ -89,7 +89,7 @@ Este documento incluye casos de prueba unitarios y de integración.
 - **Datos de entrada**: un array vacío de tipo Transaction[]
 - **Pasos a ejecutar**:
   - mockear la variable global `localStorage` y su método `setItem`
-    - llamar a saveTransactions con un array vacío de tipo Transaction[]
+  - llamar a saveTransactions con un array vacío de tipo Transaction[]
 - **Resultado esperado**: la función localStorage.setItem(//Parametros...) se llamó con storage key y el array en formato string
 
 ---

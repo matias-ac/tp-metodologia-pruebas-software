@@ -120,8 +120,24 @@ Este documento incluye casos de prueba unitarios.
 - **Precondiciones**: mockear el objeto global localStorage y su método getItem para que retorne null
 - **Datos de entrada**: la función no recibe datos de entrada en este test
 - **Pasos a ejecutar**:
-  - mockear la variable global `localStorage` y su método `getItem` para que retorn `null`
+  - mockear la variable global `localStorage` y su método `getItem` para que retorne `null`
   - llamar a `loadTransactions`
 - **Resultado esperado**: `loadTransactions` retorna un array vacío
+
+---
+
+## Test Case Unit 08
+
+- **ID**: TCU-08
+- **Módulo**: `src/utils/storage.ts`
+- **Método/función bajo prueba**: `loadTransactions`
+- **Tipo de prueba**: unitaria
+- **Descripción**: verificar que retorna un array con 2 transacciones cuando al método getItem de localStorage retorna un array con 2 transacciones
+- **Precondiciones**: mockear el objeto global localStorage y su método getItem para que retorne un array con 2 transacciones
+- **Datos de entrada**: la función no recibe datos de entrada en este test
+- **Pasos a ejecutar**:
+  - mockear la variable global `localStorage` y su método `getItem` para que retorne un array con 2 transacciones
+  - llamar a `loadTransactions`
+- **Resultado esperado**: `loadTransactions` retorna un array con 2 transacciones
 
 ---

@@ -62,7 +62,7 @@ describe('La función loadTransactions:', () => {
             {
                 id: '',
                 type: 'income',
-                amount: 50,
+                amount: 100,
                 category: '',
                 description: '',
                 date: '',
@@ -70,7 +70,7 @@ describe('La función loadTransactions:', () => {
             },
             {
                 id: '',
-                type: 'income',
+                type: 'expense',
                 amount: 50,
                 category: '',
                 description: '',
@@ -80,11 +80,7 @@ describe('La función loadTransactions:', () => {
         ]
 
         const localStorageMock = {
-            clear: vi.fn(),
-            key: vi.fn(),
             getItem: vi.fn().mockReturnValue(JSON.stringify(transactions)),
-            setItem: vi.fn(),
-            removeItem: vi.fn()
         }
         vi.stubGlobal('localStorage', localStorageMock)
 

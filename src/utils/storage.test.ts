@@ -50,11 +50,7 @@ describe('La función loadTransactions:', () => {
 
     test('retorna un array vacío cuando el método getItem de localStorage retorna null', () => {
         const localStorageMock = {
-            clear: vi.fn(),
-            key: vi.fn(),
             getItem: vi.fn().mockReturnValue(null),
-            setItem: vi.fn(),
-            removeItem: vi.fn()
         }
         vi.stubGlobal('localStorage', localStorageMock)
 

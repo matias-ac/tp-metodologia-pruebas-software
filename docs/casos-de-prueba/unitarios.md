@@ -18,9 +18,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 01
+## Test Case Unit 01
 
-- **ID**: TC-01
+- **ID**: TCU-01
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalIncome`
 - **Tipo de prueba**: unitaria
@@ -33,9 +33,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 02
+## Test Case Unit 02
 
-- **ID**: TC-02
+- **ID**: TCU-02
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalIncome`
 - **Tipo de prueba**: unitaria
@@ -48,9 +48,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 03
+## Test Case Unit 03
 
-- **ID**: TC-03
+- **ID**: TCU-03
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalBalance`
 - **Tipo de prueba**: unitaria
@@ -63,9 +63,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 04
+## Test Case Unit 04
 
-- **ID**: TC-03
+- **ID**: TCU-04
 - **Módulo**: `src/utils/calculations.ts`
 - **Método/función bajo prueba**: `calculateTotalBalance`
 - **Tipo de prueba**: unitaria
@@ -78,9 +78,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 05
+## Test Case Unit 05
 
-- **ID**: TC-05
+- **ID**: TCU-05
 - **Módulo**: `src/utils/storage.ts`
 - **Método/función bajo prueba**: `saveTransactions`
 - **Tipo de prueba**: unitaria
@@ -94,9 +94,9 @@ Este documento incluye casos de prueba unitarios.
 
 ---
 
-## Test Case 06
+## Test Case Unit 06
 
-- **ID**: TC-06
+- **ID**: TCU-06
 - **Módulo**: `src/utils/storage.ts`
 - **Método/función bajo prueba**: `loadTransactions`
 - **Tipo de prueba**: unitaria
@@ -107,5 +107,21 @@ Este documento incluye casos de prueba unitarios.
   - mockear la variable global `localStorage` y su método `getItem`
   - llamar a `loadTransactions`
 - **Resultado esperado**: la función getItem se llamó una vez con la storage key
+
+---
+
+## Test Case Unit 07
+
+- **ID**: TCU-07
+- **Módulo**: `src/utils/storage.ts`
+- **Método/función bajo prueba**: `loadTransactions`
+- **Tipo de prueba**: unitaria
+- **Descripción**: verificar que retorna un array vacío cuando al método getItem de localStorage retorna null
+- **Precondiciones**: mockear el objeto global localStorage y su método getItem para que retorne null
+- **Datos de entrada**: la función no recibe datos de entrada en este test
+- **Pasos a ejecutar**:
+  - mockear la variable global `localStorage` y su método `getItem` para que retorn `null`
+  - llamar a `loadTransactions`
+- **Resultado esperado**: `loadTransactions` retorna un array vacío
 
 ---

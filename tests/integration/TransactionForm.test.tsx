@@ -1,38 +1,41 @@
 // @vitest-environment jsdom
 
-import React from 'react'
 import { expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import '@testing-library/jest-dom';
 
 import App from '../../src/App.tsx'
 
 test('TransactionForm puede agregar una transacción a TransactionList', async () => {
     const user = userEvent.setup()
     render(<App />)
-	//const transactionsViewButton = screen.getByTestId('transactionsView')
-   	const transactionsViewButton = screen.getByText('Transacciones') 
+
+    const transactionsViewButton = screen.getByText('Transacciones')
     transactionsViewButton.click()
-    
+
     const newTransactionButton = await screen.findByText('Nueva Transacción')
     newTransactionButton.click()
-    
-    const gastoButton = await screen.findByText('Gasto')
-    gastoButton.click()
 
-    const montoInput = await screen.findByTestId('monto')
-	await user.type(montoInput, '1000')
+    const expenseButton = await screen.findByText('Gasto')
+    expenseButton.click()
 
-	const categorias = await screen.findByTestId('categoria')
-	await user.selectOptions(categorias, 'Transporte')
+    const amountInput = await screen.findByTestId('newTransactionAmount')
+    await user.type(amountInput, '1000')
 
-    const descripcion = await screen.findByTestId('descripcion')
-    await user.type(descripcion, 'nuevo gasto')
+    const categorySelector = await screen.findByTestId('newTransactionCategory')
+    await user.selectOptions(categorySelector, 'Transporte')
 
-    const agregar = await screen.findByText('Agregar Transacción')
-    await user.click(agregar)
+    const descriptionInput = await screen.findByTestId('newTransactionDescription')
+    await user.type(descriptionInput, 'nuevo gasto')
 
-	await screen.findByTestId('transaccion')
+    const addTransactionButton = await screen.findByText('Agregar Transacción')
+    await user.click(addTransactionButton)
+
+    const transactionList = screen.getByTestId('transactionList')
+    const transaction = within(transactionList).getByTestId('transaction')
+
+    expect(transaction).toBeInTheDocument()
 })
 
-test.todo('puede guardar una transacción en el localStorage')
+test.todo('TransactionForm puede guardar una transacción en el localStorage de un navegador')

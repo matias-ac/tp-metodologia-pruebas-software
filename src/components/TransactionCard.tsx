@@ -57,6 +57,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
           </span>
 
           <button
+            data-testid="transactionTrashButton"
             onClick={() => onDeleteTransaction(transaction.id)}
             className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors duration-200"
           >

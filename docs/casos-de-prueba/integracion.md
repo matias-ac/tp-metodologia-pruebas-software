@@ -67,3 +67,29 @@ Este documento incluye casos de prueba de integración.
 - **Resultado esperado**: la transacción se almacena en el localStorage
 
 ---
+
+## Test Case Integration 03
+
+- **ID**: TCI-03
+- **Módulo**: `src/components/TransactionCard.tsx`
+- **Método/función bajo prueba**: `TransactionCard`
+- **Tipo de prueba**: integración
+- **Descripción**: verificar que el botón de borrar una transacción la elimina del componente TransactionList
+- **Precondiciones**: agregar una transacción para poder borrarla
+- **Datos de entrada**:
+  - tipo de transacción: gasto
+  - monto: 1000
+  - categoría: Transporte
+  - descripción: test description
+- **Pasos a ejecutar**:
+  - click en el botón "Transacciones"
+  - click en el botón "Nueva Transacción"
+  - click en "Gasto"
+  - ingresar 1000 en "Monto"
+  - seleccionar categoría "Transporte"
+  - tipear la descripción "nuevo gasto"
+  - click en el botón "Agregar Transacción"
+  - click en el botón "Trash" de la transacción con nombre "test description"
+- **Resultado esperado**: la transacción no se visualiza en el componente TransactionList
+
+---

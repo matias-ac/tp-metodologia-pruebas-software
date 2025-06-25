@@ -42,6 +42,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
     return (
       <div className="flex justify-center">
         <button
+          data-testid="newTransaction"
           onClick={() => setIsOpen(true)}
           className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
         >
@@ -67,6 +68,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex space-x-4">
           <button
+            data-testid="expenseButton"
             type="button"
             onClick={() => setType('expense')}
             className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors duration-200 ${type === 'expense'
@@ -156,6 +158,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
 
         <div className="flex space-x-3 pt-4">
           <button
+            data-testid="addTransactionButton"
             type="submit"
             className="flex-1 py-2 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
           >

@@ -96,6 +96,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
               Monto
             </label>
             <input
+              data-testid="newTransactionAmount"
               type="number"
               step="0.01"
               value={amount}
@@ -125,6 +126,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
             Categoría
           </label>
           <select
+            data-testid="newTransactionCategory"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
@@ -144,6 +146,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
             Descripción
           </label>
           <input
+            data-testid="newTransactionDescription"
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -155,6 +158,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
         
         <div className="flex space-x-3 pt-4">
           <button
+            data-testid="addTransactionButton"
             type="submit"
             className="flex-1 py-2 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
           >

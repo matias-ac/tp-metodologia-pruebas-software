@@ -9,17 +9,17 @@ interface TransactionListProps {
   onDeleteTransaction: (id: string) => void;
 }
 
-export const TransactionList: React.FC<TransactionListProps> = ({ 
-  transactions, 
-  onDeleteTransaction 
+export const TransactionList: React.FC<TransactionListProps> = ({
+  transactions,
+  onDeleteTransaction
 }) => {
   const [filter, setFilter] = useState<'all' | 'income' | 'expense'>('all');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [sortBy, setSortBy] = useState<'date' | 'amount'>('date');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
-  
+
   const allCategories = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
-  
+
   const getCategoryInfo = (categoryId: string) => {
     return allCategories.find(cat => cat.id === categoryId) || {
       name: categoryId,
@@ -27,7 +27,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
       color: 'bg-gray-500'
     };
   };
-  
+
   const filteredTransactions = transactions
     .filter(transaction => {
       if (filter !== 'all' && transaction.type !== filter) return false;
@@ -42,14 +42,14 @@ export const TransactionList: React.FC<TransactionListProps> = ({
         return multiplier * (a.amount - b.amount);
       }
     });
-  
+
   return (
-    <div className="space-y-6">
+    <div data-testid="transactionList" className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <h3 className="text-xl font-semibold text-gray-900">
           Historial de Transacciones
         </h3>
-        
+
         <div className="flex flex-wrap gap-2">
           <select
             value={filter}
@@ -60,7 +60,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             <option value="income">Ingresos</option>
             <option value="expense">Gastos</option>
           </select>
-          
+
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
@@ -73,7 +73,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
               </option>
             ))}
           </select>
-          
+
           <button
             onClick={() => {
               if (sortBy === 'date') {
@@ -90,7 +90,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
           </button>
         </div>
       </div>
-      
+
       {filteredTransactions.length === 0 ? (
         <div className="text-center py-12 bg-gray-50 rounded-xl">
           <Filter className="h-12 w-12 text-gray-400 mx-auto mb-4" />
@@ -98,7 +98,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             No hay transacciones
           </h3>
           <p className="text-gray-400">
-            {transactions.length === 0 
+            {transactions.length === 0
               ? 'Agrega tu primera transacción para comenzar'
               : 'No hay transacciones que coincidan con los filtros'
             }
@@ -108,12 +108,12 @@ export const TransactionList: React.FC<TransactionListProps> = ({
         <div className="space-y-3">
           {filteredTransactions.map((transaction) => {
             const categoryInfo = getCategoryInfo(transaction.category);
-            
+
             return <TransactionCard
-                key={ transaction.id }
-				transaction={ transaction }
-                categoryInfo={ categoryInfo }
-                onDeleteTransaction={ onDeleteTransaction }
+              key={transaction.id}
+              transaction={transaction}
+              categoryInfo={categoryInfo}
+              onDeleteTransaction={onDeleteTransaction}
             />
           })}
         </div>

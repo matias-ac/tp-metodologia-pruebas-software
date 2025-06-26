@@ -14,14 +14,14 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
-  
+
   const categories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!amount || !category || !description) return;
-    
+
     onAddTransaction({
       type,
       amount: parseFloat(amount),
@@ -29,7 +29,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
       description,
       date
     });
-    
+
     // Reset form
     setAmount('');
     setCategory('');
@@ -37,11 +37,12 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
     setDate(new Date().toISOString().split('T')[0]);
     setIsOpen(false);
   };
-  
+
   if (!isOpen) {
     return (
       <div className="flex justify-center">
         <button
+          data-testid="newTransaction"
           onClick={() => setIsOpen(true)}
           className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
         >
@@ -51,7 +52,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
       </div>
     );
   }
-  
+
   return (
     <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6">
       <div className="flex items-center justify-between mb-6">
@@ -63,33 +64,32 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
           <X className="h-5 w-5" />
         </button>
       </div>
-      
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex space-x-4">
           <button
+            data-testid="expenseButton"
             type="button"
             onClick={() => setType('expense')}
-            className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors duration-200 ${
-              type === 'expense'
-                ? 'bg-red-100 text-red-700 border-2 border-red-200'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
+            className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors duration-200 ${type === 'expense'
+              ? 'bg-red-100 text-red-700 border-2 border-red-200'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
           >
             Gasto
           </button>
           <button
             type="button"
             onClick={() => setType('income')}
-            className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors duration-200 ${
-              type === 'income'
-                ? 'bg-green-100 text-green-700 border-2 border-green-200'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
+            className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors duration-200 ${type === 'income'
+              ? 'bg-green-100 text-green-700 border-2 border-green-200'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
           >
             Ingreso
           </button>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -106,7 +106,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Fecha
@@ -120,7 +120,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
             />
           </div>
         </div>
-        
+
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Categoría
@@ -140,7 +140,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
             ))}
           </select>
         </div>
-        
+
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Descripción
@@ -155,7 +155,7 @@ export const TransactionForm: React.FC<TransactionFormProps> = ({ onAddTransacti
             required
           />
         </div>
-        
+
         <div className="flex space-x-3 pt-4">
           <button
             data-testid="addTransactionButton"
